@@ -1,0 +1,37 @@
+# 의존성
+node_modules/
+
+# 빌드 결과
+dist/
+*.tsbuildinfo
+.vite/
+
+# 환경 변수 (예시 파일만 올린다)
+.env
+.env.*
+!.env.example
+
+# 로그
+*.log
+npm-debug.log*
+
+# 테스트와 자동 재생 결과물
+coverage/
+tools/e2e/out/
+playwright-report/
+test-results/
+
+# 실험 원본 기록 (용량이 크다. 집계 결과만 올린다)
+experiments/**/events.jsonl
+
+# 배포 도구
+.vercel/
+.railway/
+
+# 편집기와 OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

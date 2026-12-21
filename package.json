@@ -1,0 +1,29 @@
+{
+  "name": "sync-party",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm run dev -w @sync-party/server\" \"npm run dev -w @sync-party/web\"",
+    "dev:server": "npm run dev -w @sync-party/server",
+    "dev:web": "npm run dev -w @sync-party/web",
+    "build": "npm run build -w @sync-party/web",
+    "start": "npm run start -w @sync-party/server",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "e2e:browser": "node tools/e2e/two-browsers.mjs",
+    "e2e:dev": "node tools/e2e/dev-page.mjs",
+    "e2e:games": "node tools/e2e/dev-games.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
